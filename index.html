@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b13">
+<title>Night Ledger — Daily Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:#283149;--text:#edf0fb;--muted:#929bb4;--accent:#9b8cff;--cyan:#7bdff2;--good:#8ee3b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#252047 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;padding:22px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{font-weight:850;letter-spacing:.13em;font-size:13px}.brand span{color:var(--accent)}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase}.hero{margin-bottom:25px}.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.08;margin:7px 0 9px;letter-spacing:-.04em}.hero p{color:var(--muted);margin:0;max-width:500px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.btn{border:1px solid var(--line);background:var(--panel2);padding:11px 15px;border-radius:12px;font-weight:650}.btn.primary{background:linear-gradient(120deg,#7968db,#5144a5);border-color:#8d7cf1}.btn.ghost{background:transparent}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.month{background:linear-gradient(145deg,#171c2b,#101421);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:130px;text-align:left;position:relative;overflow:hidden}.month:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #8274d533;border-radius:50%;right:-40px;top:35px;box-shadow:0 0 0 12px #8274d30b,0 0 0 25px #8274d308}.month strong{display:block;font-size:17px}.month small{color:var(--muted)}.month .count{margin-top:18px;color:var(--cyan);font-size:12px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 13px}.sectionhead h2{font-size:20px;margin:0}.back{border:0;background:none;color:var(--cyan);padding:8px 0;font-weight:650}.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.day{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center;min-height:91px}.day .n{font-size:24px;font-weight:800;display:block;line-height:1.2}.day .date{font-size:10px;color:var(--muted);display:block;margin-top:6px}.day .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--good);margin-top:6px}.day.has-entry{border-color:#6d61bd}.editor{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}.date-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.date-row label{color:var(--muted);font-size:12px}.date-row input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--text);max-width:165px}.editor h3{margin:0 0 5px;font-size:20px}.hint{color:var(--muted);font-size:12px;margin:0 0 12px}.editor textarea{width:100%;min-height:260px;resize:vertical;background:#0b0f1a;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);outline:none;line-height:1.65}.editor textarea:focus{border-color:var(--accent)}.savebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.status{color:var(--muted);font-size:12px}.empty{border:1px dashed var(--line);padding:28px;border-radius:16px;color:var(--muted);text-align:center;grid-column:1/-1}.footer{color:#6f7891;font-size:11px;text-align:center;margin-top:32px}.hidden{display:none!important}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.days{grid-template-columns:repeat(7,minmax(0,1fr))}}@media(max-width:360px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand">NIGHT <span>LEDGER</span></div><div class="eyebrow">Personal archive</div></header>
+  <section id="home">
+    <div class="hero"><div class="eyebrow">Your days. Your record.</div><h1>Keep track<br>of your story.</h1><p>A quiet place to record what you did, one day at a time.</p></div>
+    <div class="sectionhead"><h2>Your months</h2><span class="eyebrow" id="monthCount"></span></div>
+    <div class="grid" id="monthGrid"></div>
+    <div class="actions"><button class="btn primary" id="addMonth">＋ Add a month</button></div>
+  </section>
+  <section id="monthView" class="hidden">
+    <button class="back" id="backHome">← All months</button>
+    <div class="sectionhead"><h2 id="monthTitle">Month 1</h2><span class="eyebrow" id="dayCount"></span></div>
+    <div class="days" id="dayGrid"></div>
+  </section>
+  <section id="dayView" class="hidden">
+    <button class="back" id="backMonth">← Back to month</button>
+    <div class="sectionhead"><h2 id="dayTitle">Day 1</h2><span class="eyebrow">Daily entry</span></div>
+    <div class="editor">
+      <div class="date-row"><label for="entryDate">📅 DATE</label><input id="entryDate" type="date"></div>
+      <h3>What did I do today?</h3><p class="hint">Write freely. This entry belongs to this day.</p>
+      <textarea id="entryText" placeholder="Record your day… what you studied, learned, worked on, experienced, or want to remember."></textarea>
+      <div class="savebar"><span class="status" id="saveStatus">Saved on this device</span><button class="btn primary" id="saveEntry">Save entry</button></div>
+    </div>
+  </section>
+  <div class="footer">NIGHT LEDGER · Your entries stay on this device</div>
+</main>
+<script>
+const KEY='night-ledger-v1';
+let data=load(), activeMonth=null, activeDay=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{months:[]}}catch(e){return {months:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function monthDays(m){return new Date(m.year,m.month,0).getDate()}
+function monthLabel(m){return new Date(m.year,m.month-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+function show(id){['home','monthView','dayView'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function renderHome(){
+ document.getElementById('monthCount').textContent=data.months.length+' MONTHS';
+ const grid=document.getElementById('monthGrid');grid.innerHTML='';
+ if(!data.months.length){grid.innerHTML='<div class="empty">No months yet. Add your first month to begin your journal.</div>'}
+ data.months.forEach((m,i)=>{
+  const entries=Object.values(m.entries||{}).filter(x=>x&&x.trim()).length;
+  const b=document.createElement('button');b.className='month';
+  b.innerHTML='<strong>Month '+(i+1)+'</strong><small>'+monthLabel(m)+'</small><div class="count">'+entries+' / '+monthDays(m)+' days recorded</div>';
+  b.addEventListener('click',()=>openMonth(m.id));grid.appendChild(b);
+ });
+}
+function addMonth(){
+ const last=data.months[data.months.length-1];
+ let y,m;
+ if(last){let d=new Date(last.year,last.month,1);y=d.getFullYear();m=d.getMonth()+1}
+ else {let d=new Date();y=d.getFullYear();m=d.getMonth()+1}
+ const id=crypto.randomUUID?crypto.randomUUID():String(Date.now());
+ data.months.push({id,year:y,month:m,entries:{}});persist();renderHome();openMonth(id);
+}
+function openMonth(id){
+ activeMonth=data.months.find(x=>x.id===id);if(!activeMonth)return;
+ document.getElementById('monthTitle').textContent='Month '+(data.months.indexOf(activeMonth)+1)+' · '+monthLabel(activeMonth);
+ const n=monthDays(activeMonth);document.getElementById('dayCount').textContent=n+' DAYS';
+ const grid=document.getElementById('dayGrid');grid.innerHTML='';
+ for(let d=1;d<=n;d++){
+  const date=new Date(activeMonth.year,activeMonth.month-1,d);
+  const key=iso(date),entry=activeMonth.entries[key]||'';
+  const b=document.createElement('button');b.className='day'+(entry.trim()?' has-entry':'');
+  b.innerHTML='<span class="eyebrow">DAY</span><span class="n">'+d+'</span><span class="date">'+date.toLocaleDateString(undefined,{weekday:'short',month:'short'})+'</span>'+(entry.trim()?'<span class="dot"></span>':'');
+  b.addEventListener('click',()=>openDay(d));grid.appendChild(b);
+ }
+ show('monthView');
+}
+function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function openDay(d){
+ activeDay=d;const date=new Date(activeMonth.year,activeMonth.month-1,d),key=iso(date);
+ document.getElementById('dayTitle').textContent='Day '+d;
+ document.getElementById('entryDate').value=key;
+ document.getElementById('entryText').value=activeMonth.entries[key]||'';
+ document.getElementById('saveStatus').textContent='Saved on this device';
+ show('dayView');
+}
+function saveDay(){
+ const chosen=document.getElementById('entryDate').value;
+ if(!chosen){document.getElementById('saveStatus').textContent='Choose a date first';return}
+ const [y,m,d]=chosen.split('-').map(Number);
+ // Keep a changed date inside this month's selected calendar.
+ if(y!==activeMonth.year||m!==activeMonth.month){document.getElementById('saveStatus').textContent='Choose a date within '+monthLabel(activeMonth);return}
+ const key=chosen,text=document.getElementById('entryText').value;
+ if(text.trim())activeMonth.entries[key]=text;else delete activeMonth.entries[key];
+ persist();document.getElementById('saveStatus').textContent='Saved ✓';openMonth(activeMonth.id);
+}
+document.getElementById('addMonth').addEventListener('click',addMonth);
+document.getElementById('backHome').addEventListener('click',()=>{renderHome();show('home')});
+document.getElementById('backMonth').addEventListener('click',()=>openMonth(activeMonth.id));
+document.getElementById('saveEntry').addEventListener('click',saveDay);
+document.getElementById('entryText').addEventListener('input',()=>document.getElementById('saveStatus').textContent='Unsaved changes');
+renderHome();show('home');
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

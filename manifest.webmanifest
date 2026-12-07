@@ -1,0 +1,9 @@
+{
+  "name": "Night Ledger \u2014 Daily Tracker",
+  "short_name": "Night Ledger",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b13",
+  "theme_color": "#090b13",
+  "description": "A dark, simple monthly daily journal."
+}
